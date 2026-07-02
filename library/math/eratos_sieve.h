@@ -1,9 +1,11 @@
 #pragma once
 #include<bits/stdc++.h>
 using namespace std;
+
+//max_size未満の素数を管理する
+template<const int max_size>
 class eratos_sieve {
     int n;
-    static constexpr int max_size = 1000010;
     vector<bool>dat;
     vector<int>primes, cnt;
 public:
