@@ -1,13 +1,15 @@
 #pragma once
 #include <bits/stdc++.h>
+using namespace std;
 #include <immintrin.h>
 #ifdef ONLINE_JUDGE
-//#pragma GCC optimize("O3")
+//#pragma GCC target("O3")
 //#pragma GCC target("avx2")
 #endif
 using ll = long long;
 using ld = long double;
 using pi = pair<int, int>;
+using pd = pair<int, ll>;
 using pl = pair<ll, ll>;
 using vi = vector<int>;
 using vl = vector<ll>;
@@ -18,9 +20,10 @@ using vl = vector<ll>;
 #define rep(i, n) rng(i, 0, (n))
 #define mkp make_pair
 #define vec vector
+#define str string
 #define pb emplace_back
 #define siz(a) int((a).size())
-#define crdcomp(b) sort(all((b))); (b).erase(unique(all((b))), (b).end())
+#define crdcomp(b) { sort(all((b))); (b).erase(unique(all((b))), (b).end()); }
 #define getidx(b, i) (lower_bound(all((b)), (i))-(b).begin())
 #define found(a, x) (a.find(x)!=a.end())
 #define multi(n) int __testcase_num = (n);while(__testcase_num--)

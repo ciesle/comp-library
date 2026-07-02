@@ -21,11 +21,16 @@ public:
 				calc(i, j, arr[i][j]);
 			}
 	}
+	//[x,x2] * [y,y2]の中の総和を返す
 	T a(int x, int y, int x2, int y2) {
 		if (x > x2 || y > y2) return 0;
 		return arr[x2][y2] - (x > 0 ? arr[x - 1][y2] : 0) - (y > 0 ? arr[x2][y - 1] : 0) + ((x > 0 && y > 0) ? arr[x - 1][y - 1] : 0);
 	}
+	//[x,x+xlen), [y,y+ylen) の総和を返す
 	T b(int x, int y, int xlen, int ylen) {
 		return a(x, y, x + xlen - 1, y + ylen - 1);
+	}
+	vector<T>& operator[](const int i) {
+		return arr[i];
 	}
 };

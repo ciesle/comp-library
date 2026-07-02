@@ -1,6 +1,10 @@
 #include<bits/stdc++.h>
 using namespace std;
 template<long long p>
+/*
+リュカの定理
+nCm mod pをある程度高速に計算してくれる。
+*/
 long long lucas(long long n, long long m) {
 	static vector<vector<long long>>table(p, vector<long long>(p, 0));
 	for (int i = 0;i < p;i++) table[i][0] = table[i][i] = 1;
