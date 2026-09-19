@@ -4,6 +4,7 @@
 
 #include "array/ntt.h"
 #include "array/fps.h"
+#include "array/convolute_all.h"
 
 #include "segtree/LazySegmentTree.h"
 #include "segtree/seg_add.h"
