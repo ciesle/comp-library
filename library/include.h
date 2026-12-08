@@ -25,6 +25,7 @@
 #include "data_structure/binary_indexed_tree.h"
 #include "data_structure/square_decomposition.h"
 #include "data_structure/trie_tree.h"
+#include "data_structure/union_find.h"
 
 #include "math/eratos_sieve.h"
 #include "math/extended_euclid.h"

@@ -2,6 +2,19 @@
 using namespace std;
 
 template <typename T>
+class Segtree;
+
+template <typename T>
+struct debug_segtree_access : Segtree<T> {
+	static int size(const Segtree<T>& value) {
+		return value.*&debug_segtree_access::n;
+	}
+};
+
+template <typename T>
+void print_debug(Segtree<T>& value, vector<int> hist = vector<int>(), int idx = -1, int indent = 0);
+
+template <typename T>
 struct is_vector : std::false_type {};
 template <typename T, typename A>
 struct is_vector<std::vector<T, A>> : std::true_type {};
@@ -102,8 +115,15 @@ void print_debug(const T(&arr)[N], vector<int>hist = vector<int>(), int idx = -1
 }
 
 
+template <typename T>
+void print_debug(Segtree<T>& value, vector<int> hist, int idx, int indent) {
+	vector<T> elements;
+	for (int i = 0; i < debug_segtree_access<T>::size(value); ++i) elements.push_back(value.query(i, i + 1));
+	print_debug(elements, hist, idx, indent);
+}
+
 template <typename... Args>
-void debug(const Args... args) {
+void debug(Args&&... args) {
 	((print_debug(args), cerr << ' '), ...);
 	cerr << endl;
 }

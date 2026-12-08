@@ -13,3 +13,5 @@ auto mvec(Size size, Next next, Args... args) {
 	auto inner = mvec<T>(next, args...);
 	return std::vector<decltype(inner)>(static_cast<std::size_t>(size), inner);
 }
+
+// auto a = mvec<T>(1, 2, 0)

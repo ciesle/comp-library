@@ -1,3 +1,6 @@
+#include<bits/stdc++.h>
+using namespace std;
+
 class unionfind {
     int size = 0, grps = 0;
     vector<int>pa;

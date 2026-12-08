@@ -5,12 +5,12 @@ namespace SegmentTree {
 	class Mul : virtual public SegmentTree::LazySegmentTree<T> {
 	protected:
 		void update_one(Mono<T>& pos, T& x) {
-			pos.val *= x.pow(pos.len);
+			pos.val *= x;
 			pos.lazy *= x;
 		}
 		void fold(Mono<T>& pos) { pos.lazy = Mono<T>().lazy; }
 		void propagate(Mono<T>& par, Mono<T>& child) {
-			child.val *= par.lazy.pow(child.len);
+			child.val *= par.lazy;
 			child.lazy *= par.lazy;
 		}
 	};

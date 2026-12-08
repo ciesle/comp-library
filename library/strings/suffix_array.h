@@ -1,4 +1,10 @@
-vector<int>suffix_array(string& s) {
+// O(N log^2 N)
+// O(N log N)が存在する
+// 未検証
+#include<bits/stdc++.h>
+using namespace std;
+
+tuple<vector<int>, vector<int>>suffix_array(string& s) {
 	int n = s.size(), k;
 	vector<int>sa(n + 1), tmp(n + 1), rank(n + 1);
 	auto compare = [&](int i, int j)->bool {
@@ -17,3 +23,4 @@ vector<int>suffix_array(string& s) {
 	}
 	return sa;
 }
+

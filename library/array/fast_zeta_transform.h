@@ -1,3 +1,6 @@
+#include<bits/stdc++.h>
+using namespace std;
+
 //部分集合の総和
 template<typename T>
 vector<T>fast_zeta_transform(vector<T>& a) {

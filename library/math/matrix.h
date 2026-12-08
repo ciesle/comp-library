@@ -103,9 +103,9 @@ struct matrix {
 };
 
 
+template<int max_row = 501, int max_col = 501>
 struct bitmatrix {
 	int h, w;
-	static const size_t max_row = 510, max_col = 510;
 	bitset<max_col>dat[max_row];
 
 	bitmatrix() {}
@@ -165,7 +165,9 @@ struct bitmatrix {
 	}
 };
 
-vector<bitset<bitmatrix::max_col>> kernel_basis(bitmatrix A) {
+
+template<int max_col>
+vector<bitset<max_col>> kernel_basis(bitmatrix<> A) {
 	A.sweep();
 
 	int h = A.h, w = A.w;
@@ -187,9 +189,9 @@ vector<bitset<bitmatrix::max_col>> kernel_basis(bitmatrix A) {
 		}
 	}
 
-	vector<bitset<bitmatrix::max_col>> basis;
+	vector<bitset<max_col>> basis;
 	for (int free : free_col) {
-		bitset<bitmatrix::max_col> v;
+		bitset<max_col> v;
 		v.reset();
 		v[free] = 1;
 
